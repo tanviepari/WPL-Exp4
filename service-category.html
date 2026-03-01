@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Transport System - Service Categories</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: aliceblue;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: rgb(66, 66, 129);
+        padding: 20px;
+      }
+
+      main {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 30px;
+        flex-wrap: wrap;
+      }
+
+      .card {
+        background-color: white;
+        border: 1px solid #788bff;
+        border-radius: 8px;
+        padding: 20px;
+        width: 250px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        color: rgb(66, 66, 129);
+      }
+
+      .card h3 {
+        color: #788bff;
+        margin-bottom: 10px;
+      }
+
+      .premium {
+        border: 2px solid gold;
+        background-color: rgb(254, 250, 230);
+      }
+
+      .emergency {
+        border: 2px solid red;
+        background-color: rgb(255, 230, 230);
+      }
+
+      .disabled {
+        border: 2px solid rgb(108, 107, 107);
+        background-color: rgb(194, 194, 194);
+      }
+
+      small {
+        display: block;
+        margin-top: 10px;
+        color: gray;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav-logo">Transport</div>
+
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="route-card.html">Routes</a></li>
+        <li><a href="route-stops.html">Stops</a></li>
+        <li><a href="service-category.html">Services</a></li>
+        <li><a href="schedule-table.html">Schedules</a></li>
+        <li><a href="route-map.html">Map</a></li>
+        <li><a href="feedback-form.html">Feedback</a></li>
+        <li><a href="transport-links.html">Links</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Transport Service Categories</h1>
+    </header>
+
+    <main>
+      <div class="card">
+        <h3>Regular Service</h3>
+        <p>
+          Standard local trains operating throughout the day with frequent
+          stops.
+        </p>
+        <small>Available from early morning to late night</small>
+      </div>
+
+      <div class="card">
+        <h3>Express Service</h3>
+        <p>Fast trains stopping only at major stations for quicker travel.</p>
+        <small>Limited stops, higher speed</small>
+      </div>
+
+      <div class="card premium">
+        <h3>AC Service (Premium)</h3>
+        <p>
+          Air-conditioned trains offering comfortable and premium travel
+          experience.
+        </p>
+        <small>Additional charges apply</small>
+      </div>
+
+      <div class="card" id="night">
+        <h3>Night Service</h3>
+        <p>Late-night and early-morning services for essential travel.</p>
+        <small>Limited frequency after midnight</small>
+      </div>
+
+      <div class="card emergency">
+        <h3>Emergency Service</h3>
+        <p>
+          Special trains operated during disasters, strikes, or emergencies.
+        </p>
+        <small>Runs only during critical situations</small>
+      </div>
+
+      <div class="card">
+        <h3>Disability Coach</h3>
+        <p>
+          Dedicated coaches reserved for passengers with disabilities and
+          special mobility needs.
+        </p>
+        <small>
+          Equipped with wider doors, priority seating, and support rails
+        </small>
+      </div>
+      <h2 id="status" style="color: #788bff;"></h2>
+    </main>
+    <script>
+      let hour = new Date().getHours();
+      if (hour >= 5 && hour <= 23) {
+        document.getElementById("status").innerHTML =
+          "Transport Service Available";
+        document.getElementById("night").classList.add("disabled");
+      } 
+      else {
+        document.getElementById("night").classList.remove("disabled");
+        document.getElementById("status").innerHTML = "Night Service Active";
+      }
+    </script>
+  </body>
+</html>

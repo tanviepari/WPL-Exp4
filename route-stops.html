@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport System - Route Stops</title>
+    <style>
+      * {
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: aliceblue;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+      h1 {
+        color: rgb(66, 66, 129);
+        padding: 20px;
+        text-align: center;
+      }
+      h2 {
+        color: #788bff;
+        margin-bottom: 10px;
+      }
+      main {
+        padding: 20px;
+        gap: 10%;
+      }
+      .card {
+        padding: 10px;
+      }
+      dt {
+        font-weight: 600;
+      }
+      ol {
+        display: flex;
+        overflow-x: auto;
+        justify-content: space-around;
+        align-items: center;
+        list-style-position: inside;
+      }
+      ol li {
+        padding: 10px;
+        color: rgb(66, 66, 129);
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav-logo">Transport</div>
+      <div class="nav-items">
+        <ul
+          style="
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            gap: 20px;
+          "
+        >
+          <li><a href="index.html">Home</a></li>
+          <li><a href="route-card.html">Routes</a></li>
+          <li><a href="route-stops.html">Stops</a></li>
+          <li><a href="service-category.html">Services</a></li>
+          <li><a href="schedule-table.html">Schedules</a></li>
+          <li><a href="route-map.html">Map</a></li>
+          <li><a href="feedback-form.html">Feedback</a></li>
+          <li><a href="transport-links.html">Links</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header>
+      <h1>Major Route Stops</h1>
+    </header>
+    <main>
+      <hr />
+      <div class="card">
+        <h2>Search Bus Stop</h2>
+        <input type="text" id="searchStop" placeholder="Enter stop name" />
+        <button onclick="findStop()">Search</button>
+        <p id="result"></p>
+      </div>
+
+      <div class="card">
+        <h2>Western Line</h2>
+        <ol id="westernStops"></ol>
+      </div>
+      <hr />
+      <div class="card">
+        <h2>Central Line</h2>
+        <ol id="centralStops"></ol>
+      </div>
+      <hr />
+      <div class="card">
+        <h2>Harbour Line</h2>
+        <ol id="harbourStops"></ol>
+      </div>
+
+    </main>
+    <script>
+      let western = [
+        { name: "Churchgate", desc: "Marine Drive, South Mumbai" },
+        { name: "Dadar", desc: "Plaza Cinema, Railway Junction" },
+        { name: "Bandra", desc: "Linking Road, Bandstand" },
+        { name: "Andheri", desc: "Metro Station, Commercial Hub" },
+        { name: "Borivali", desc: "Sanjay Gandhi National Park" },
+        { name: "Virar", desc: "North Mumbai Suburbs" },
+      ];
+
+      let central = [
+        { name: "CSMT", desc: "Heritage Railway Terminus" },
+        { name: "Dadar", desc: "Major Interchange Station" },
+        { name: "Kurla", desc: "Harbour Line Junction" },
+        { name: "Ghatkopar", desc: "Metro Station, Mall Area" },
+        { name: "Thane", desc: "Talao Pali Lake" },
+        { name: "Kalyan", desc: "Main Suburban Junction" },
+      ];
+
+      let harbour = [
+        { name: "CSMT", desc: "South Mumbai Terminus" },
+        { name: "Masjid Bunder", desc: "Crawford Market Area" },
+        { name: "Wadala Road", desc: "Junction for Trans-Harbour Line" },
+        { name: "Kurla", desc: "Major Transport Hub" },
+        { name: "Vashi", desc: "Navi Mumbai Business District" },
+        { name: "Panvel", desc: "Konkan Railway Junction" },
+      ];
+
+      function renderStops(array, elementId) {
+        let html = "";
+        for (let i = 0; i < array.length; i++) {
+          html += `
+      <li>
+        <dl>
+          <dt>${array[i].name}</dt>
+          <dd>${array[i].desc}</dd>
+        </dl>
+      </li>
+    `;
+        }
+        document.getElementById(elementId).innerHTML = html;
+      }
+
+      renderStops(western, "westernStops");
+      renderStops(central, "centralStops");
+      renderStops(harbour, "harbourStops");
+
+      let allStops = [...western, ...central, ...harbour];
+      function findStop() {
+        let s = document.getElementById("searchStop").value.toLowerCase();
+        let found = allStops.some((stop) => stop.name.toLowerCase() === s);
+        if (found)
+          document.getElementById("result").innerHTML = "Stop Found";
+        else document.getElementById("result").innerHTML = "Stop Not Found";
+      }
+
+    </script>
+  </body>
+</html>

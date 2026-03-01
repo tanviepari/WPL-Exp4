@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport System - Map</title>
+    <style>
+      * {
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: aliceblue;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+      h1 {
+        color: rgb(66, 66, 129);
+        padding: 20px;
+        text-align: center;
+      }
+      main {
+        text-align: center;
+      }
+      button {
+        margin-top: 30px;
+        padding: 10px 20px;
+        background-color: rgb(66, 66, 129);
+        color: white;
+        border-radius: 25px;
+        border: none;
+      }
+
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-logo">Transport</div>
+      <div class="nav-items">
+        <ul
+          style="
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            gap: 20px;
+          "
+        >
+          <li><a href="index.html">Home</a></li>
+          <li><a href="route-card.html">Routes</a></li>
+          <li><a href="route-stops.html">Stops</a></li>
+          <li><a href="service-category.html">Services</a></li>
+          <li><a href="schedule-table.html">Schedules</a></li>
+          <li><a href="route-map.html">Map</a></li>
+          <li><a href="feedback-form.html">Feedback</a></li>
+          <li><a href="transport-links.html">Links</a></li>
+        </ul>
+      </div>
+    </nav>
+    <header>
+      <h1>Central Route Map - Click on stops to know more</h1>
+    </header>
+    <main>
+      <div style="text-align: center; margin-bottom: 15px">
+        <button onclick="showRoute('CR-02')">Show Central Route Details</button>
+        <p id="routeInfo" style="color: rgb(66, 66, 129); font-weight: 600"></p>
+      </div>
+
+      <img src="routemap.jpg" alt="Map" usemap="#routemap" />
+      <map name="routemap">
+        <area
+          alt="CSMT"
+          title="CSMT"
+          href="https://en.wikipedia.org/wiki/Chhatrapati_Shivaji_Terminus"
+          coords="401,107,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Byculla"
+          title="Byculla"
+          href="https://en.wikipedia.org/wiki/Byculla_railway_station"
+          coords="401,177,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Dadar"
+          title="Dadar"
+          href="https://en.wikipedia.org/wiki/Dadar_railway_station"
+          coords="400,247,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Kurla"
+          title="Kurla"
+          href="https://en.wikipedia.org/wiki/Kurla"
+          coords="400,317,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Ghatkopar"
+          title="Ghatkopar"
+          href="https://en.wikipedia.org/wiki/Ghatkopar"
+          coords="400,387,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Thane"
+          title="Thane"
+          href="https://en.wikipedia.org/wiki/Thane"
+          coords="400,457,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Dombivli"
+          title="Dombivli"
+          href="https://en.wikipedia.org/wiki/Dombivli"
+          coords="400,627,10"
+          shape="circle"
+          target="_blank"
+        />
+        <area
+          alt="Kalyan"
+          title="Kalyan"
+          href="https://en.wikipedia.org/wiki/Kalyan"
+          coords="400,697,10"
+          shape="circle"
+          target="_blank"
+        />
+      </map>
+    </main>
+    <script>
+      function showRoute(routeNumber) {
+        if (routeNumber === "CR-02") {
+          document.getElementById("routeInfo").innerHTML =
+            "Route CR-02: CSMT → Byculla → Dadar → Kurla → Ghatkopar → Thane → Dombivli → Kalyan";
+        }
+      }
+    </script>
+  </body>
+</html>

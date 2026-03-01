@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Transport System - Daily Schedule</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: aliceblue;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: rgb(66, 66, 129);
+        padding: 20px;
+      }
+
+      .table-container {
+        width: 80%;
+        margin: 40px auto;
+        background-color: white;
+        padding: 20px;
+        border: 1px solid #788bff;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      table {
+        width: 100%;
+        color: rgb(66, 66, 129);
+        width: 100%;
+        table-layout: fixed;
+        word-wrap: break-word;
+        font-size: 12px;
+      }
+
+      caption {
+        padding: 10px;
+        color: #788bff;
+      }
+
+      th,
+      td {
+        border: 1px solid #788bff;
+        padding: 6px;
+        text-align: center;
+      }
+
+      th {
+        background-color: #788bff;
+        color: white;
+      }
+
+      .delay-alert {
+        background-color: red;
+        color: white;
+        padding: 15px;
+        margin: 10px;
+        text-align: center;
+        font-size: 12px;
+        border-radius: 6px;
+        width: 300px;
+        animation: blink 1.5s infinite;
+      }
+
+      @keyframes blink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 10px 20px;
+        background-color: rgb(66, 66, 129);
+        color: white;
+        border-radius: 25px;
+        border: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <div class="nav-logo">Transport</div>
+
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="route-card.html">Routes</a></li>
+        <li><a href="route-stops.html">Stops</a></li>
+        <li><a href="service-category.html">Services</a></li>
+        <li><a href="schedule-table.html">Schedules</a></li>
+        <li><a href="route-map.html">Map</a></li>
+        <li><a href="feedback-form.html">Feedback</a></li>
+        <li><a href="transport-links.html">Links</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <h1>Daily Train Schedule</h1>
+    </header>
+    <main>
+      <div class="table-container">
+        <table>
+          <caption>
+            Daily Route Schedule
+          </caption>
+
+          <tr>
+            <th>Route No</th>
+            <th>Stop Name</th>
+            <th>Arrival Time</th>
+            <th>Departure Time</th>
+          </tr>
+        </table>
+      </div>
+      <div class="delay-alert">Train Route Cr-02 is Delayed</div>
+    </main>
+    <div style="text-align: center">
+      <button onclick="showDelay()" style="padding: 8px 16px; margin-top: 10px">
+        Check Delay Notifications
+      </button>
+    </div>
+    <script>
+
+      let schedule = [
+        {
+          route: "WR-01",
+          stop: "Churchgate",
+          arrival: "07:30 AM",
+          departure: "07:32 AM",
+        },
+        {
+          route: "WR-01",
+          stop: "Dadar",
+          arrival: "08:15 AM",
+          departure: "08:17 AM",
+        },
+        {
+          route: "WR-01",
+          stop: "Bandra",
+          arrival: "08:35 AM",
+          departure: "08:37 AM",
+        },
+
+        {
+          route: "CR-02",
+          stop: "CSMT",
+          arrival: "08:30 AM",
+          departure: "08:32 AM",
+        },
+        {
+          route: "CR-02",
+          stop: "Byculla",
+          arrival: "08:45 AM",
+          departure: "08:47 AM",
+        },
+        {
+          route: "CR-02",
+          stop: "Dadar",
+          arrival: "09:00 AM",
+          departure: "09:02 AM",
+        },
+        {
+          route: "CR-02",
+          stop: "Kurla",
+          arrival: "09:20 AM",
+          departure: "09:22 AM",
+        },
+
+        {
+          route: "HR-03",
+          stop: "CSMT",
+          arrival: "07:00 AM",
+          departure: "07:02 AM",
+        },
+        {
+          route: "HR-03",
+          stop: "Masjid",
+          arrival: "07:10 AM",
+          departure: "07:12 AM",
+        },
+        {
+          route: "HR-03",
+          stop: "Wadala",
+          arrival: "07:25 AM",
+          departure: "07:27 AM",
+        }
+
+      ];
+
+      let table = document.querySelector("table");
+
+      for (let i = 0; i < schedule.length; i++) {
+        table.innerHTML += `
+    <tr>
+      <td>${schedule[i].route}</td>
+      <td>${schedule[i].stop}</td>
+      <td>${schedule[i].arrival}</td>
+      <td>${schedule[i].departure}</td>
+    </tr>
+  `;
+      }
+
+      function showDelay() {
+        let delayData = [
+          "CR-02 delayed by 10 minutes",
+          "WR-01 running on time",
+          "HR-03 delayed due to signal issue",
+        ];
+        let container = document.createElement("div");
+
+        delayData.forEach((msg) => {
+          let d = document.createElement("div");
+          d.className = "delay-alert";
+          d.innerHTML = msg;
+          container.appendChild(d);
+        });
+
+        document.body.appendChild(container);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport System - Home Page</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+    </style>
+  </head>
+  <body
+    style="
+      background-color: aliceblue;
+      text-align: center;
+      font-family: Georgia, &quot;Times New Roman&quot;, Times, serif;
+    "
+  >
+    <nav>
+      <div class="nav-logo">Transport</div>
+      <div class="nav-items">
+        <ul
+          style="
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            gap: 20px;
+          "
+        >
+          <li><a href="index.html">Home</a></li>
+          <li><a href="route-card.html">Routes</a></li>
+          <li><a href="route-stops.html">Stops</a></li>
+          <li><a href="service-category.html">Services</a></li>
+          <li><a href="schedule-table.html">Schedules</a></li>
+          <li><a href="route-map.html">Map</a></li>
+          <li><a href="feedback-form.html">Feedback</a></li>
+          <li><a href="transport-links.html">Links</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header style="padding: 20px">
+      <h1
+        style="
+          color: rgb(66, 66, 129);
+          font-family: Georgia, &quot;Times New Roman&quot;, Times, serif;
+          font-size: 2.5rem;
+          text-align: center;
+          padding: 10px;
+        "
+      >
+        City Transport<br />Information System
+      </h1>
+      <hr />
+    </header>
+
+    <main style="text-align: center; margin-bottom: 30px">
+      <section>
+        <h2 style="color: rgb(118, 118, 243); margin-bottom: 15px">
+          About This Portal
+        </h2>
+        <p style="color: rgb(66, 66, 129)">
+          This Public Transport Information System is designed to provide
+          passengers with easy access to accurate and up-to-date information
+          about city transportation services. The portal helps users find
+          details about routes, schedules, stops, and service availability in a
+          simple and user-friendly manner.
+          <br /><br />
+          It aims to improve travel convenience, reduce waiting time, and
+          promote the use of public transport for a smarter and more sustainable
+          urban environment.
+        </p>
+      </section>
+      <p id="datetime"></p>
+
+    </main>
+
+    <a href="route-card.html" class="next"> Next →</a>
+
+    <footer>
+      <p>© 2026 City Transport Authority. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      alert("Welcome to Smart City Transport Portal");
+      console.log("Portal Loaded");
+
+      let now = new Date();
+        document.getElementById("datetime").innerHTML =
+        "Current Date & Time: " + now;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transport System - Routes</title>
+    <style>
+      * {
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: aliceblue;
+        font-family: Georgia, "Times New Roman", Times, serif;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        justify-content: space-around;
+        align-items: center;
+        padding: 20px;
+        background-color: #788bff;
+        color: white;
+      }
+      main {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 50px;
+        gap: 10%;
+        height: 80vh;
+      }
+      .card {
+        padding: 20px;
+        background-color: white;
+        border: 2px solid #788bff;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        color: rgb(66, 66, 129);
+        min-height: 60vh;
+        font-size: large;
+      }
+      #highlighted {
+        background-color: rgb(254, 250, 230);
+        border: 2px solid gold;
+      }
+      h2 {
+        color: rgb(66, 66, 129);
+        padding: 10px;
+      }
+      h2,
+      h1 {
+        text-align: center;
+      }
+      main li {
+        padding: 20px;
+      }
+      span {
+        background-color: rgb(177, 234, 177);
+        color: green;
+        border: 1px solid green;
+        border-radius: 20px;
+        padding: 2px;
+        font-size: small;
+        padding: 2px 5px;
+      }
+      .div {
+        background-color: rgb(244, 194, 194);
+        color: red;
+        border: 1px solid red;
+      }
+      h1 {
+        color: #788bff;
+        margin-top: 20px;
+        margin-bottom: -10px;
+      }
+
+      @media (max-width: 768px) {
+        main {
+          flex-direction: column;
+          height: auto;
+          padding: 20px;
+          gap: 30px;
+        }
+
+        .card {
+          width: 90%;
+          min-height: auto;
+        }
+
+        h2 {
+          text-align: center;
+        }
+      }
+
+      .hidden {
+        display: none;
+      }
+      button {
+        margin-top: 30px;
+        padding: 10px 20px;
+        background-color: rgb(66, 66, 129);
+        color: white;
+        border-radius: 25px;
+        border: none;
+      }
+      button:hover{
+        scale: 120%;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-logo">Transport</div>
+      <div class="nav-items">
+        <ul
+          style="
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+            gap: 20px;
+          "
+        >
+          <li><a href="index.html">Home</a></li>
+          <li><a href="route-card.html">Routes</a></li>
+          <li><a href="route-stops.html">Stops</a></li>
+          <li><a href="service-category.html">Services</a></li>
+          <li><a href="schedule-table.html">Schedules</a></li>
+          <li><a href="route-map.html">Map</a></li>
+          <li><a href="feedback-form.html">Feedback</a></li>
+          <li><a href="transport-links.html">Links</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div>
+      <h1>Major Routes</h1>
+      <div style="text-align: center;"><button onclick="showRoutes()">Show Train Routes</button></div>
+    </div>
+    <main class="hidden">
+      <div class="route1">
+        <h2>Western Line</h2>
+        <div class="card">
+          <ul>
+            <li><b>Route Number:</b> WR-01</li>
+            <li><b>Source:</b> Churchgate</li>
+            <li><b>Destination:</b> Virar</li>
+            <li><b>Total Stops:</b> 27</li>
+            <li><b>Status:</b> <span>Active</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="route2">
+        <h2>Central Line</h2>
+        <div class="card" id="highlighted">
+          <ul>
+            <li><b>Route Number:</b> CR-02</li>
+            <li><b>Source:</b> CSMT</li>
+            <li><b>Destination:</b> Kalyan</li>
+            <li><b>Total Stops:</b> 24</li>
+            <li><b>Status:</b> <span>Active</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="route3">
+        <h2>Harbour Line</h2>
+        <div class="card">
+          <ul>
+            <li><b>Route Number: </b> HR-03</li>
+            <li><b>Source: </b> CSMT</li>
+            <li><b>Destination: </b> Panvel</li>
+            <li><b>Total Stops: </b>20</li>
+            <li><b>Status:</b> <span class="div">Diverted</span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <script>
+      function showRoutes() {
+        document.querySelector("main").classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>
